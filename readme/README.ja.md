@@ -1,0 +1,42 @@
+# Langur
+
+[![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE)
+[![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+
+[English](../README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-Hans.md)
+
+現在のキーボード配列をマウスポインタのそばに表示する、macOS用の小さなユーティリティです。違う配列のまま文章を入力してしまう前に気づけます。
+
+**状態：初期プロトタイプ。**ビルド済みのアプリはまだありません。
+今すぐ完成したツールが必要な場合は、[Input Source Pro](https://github.com/runjuu/InputSourcePro) をご覧ください。
+
+- 小さなサルがポインタにぶら下がり、色付きのラベルを持ちます：`EN`、`RU`、`UK`、その他の入力言語。
+- 配列ごとにポーズが異なります。ポーズ、色、サイズを選べるほか、ラベルだけの表示にもできます。
+- 配列を切り替えるとすぐに変わります。
+- クリックはサルとラベルを通り抜けます。
+- インターフェイスは13言語に対応しています。
+- 権限、ネットワーク、テレメトリは一切不要です。Langurはキー入力を読み取りません。
+
+## ビルドと実行
+
+macOS 14以降と、Swift 6対応のXcodeが必要です。
+
+```sh
+make -C app run     # ビルドして起動
+make -C app stop    # 終了
+make -C app test    # テストを実行
+```
+
+メニューバーの配列コードをクリックし、一番下の項目を選んで終了することもできます。
+
+## サポート
+
+Langurは無料のオープンソースソフトウェアです。お役に立ったら、リポジトリにスターを付けるか、[monobankの募金ページ](https://send.monobank.ua/jar/9wBZrcAJ2P)からご支援ください。ウクライナの開発者への支援になります。ありがとうございます 💙💛
+
+コードや翻訳を手伝っていただける方は、[CONTRIBUTING.md](../CONTRIBUTING.md)（英語）をご覧ください。
+
+## ライセンス
+
+[MIT](../LICENSE)

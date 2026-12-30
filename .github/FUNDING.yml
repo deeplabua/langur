@@ -1,0 +1,6 @@
+# Enables the "Sponsor" button on the repo.
+# monobank jar — donations go straight to a Ukrainian card. This jar is Langur's own.
+custom: ["https://send.monobank.ua/jar/9wBZrcAJ2P"]
+
+# GitHub Sponsors isn't available for Ukraine bank payouts yet.
+# github: [deeplabua]
