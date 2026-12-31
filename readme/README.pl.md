@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE)
 [![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-monobank-ea4aaa?logo=githubsponsors&logoColor=white)](https://send.monobank.ua/jar/9wBZrcAJ2P)
 
 [English](../README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Polski** · [Português (Brasil)](README.pt-BR.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-Hans.md)
 
@@ -36,6 +37,8 @@ Aby zakończyć, możesz też kliknąć kod układu na pasku menu i wybrać osta
 Langur jest darmowy i ma otwarty kod. Jeśli ci pomaga, możesz dać repozytorium gwiazdkę lub dorzucić się przez [zbiórkę monobank](https://send.monobank.ua/jar/9wBZrcAJ2P). W ten sposób wspierasz ukraińskiego programistę. Dziękuję 💙💛
 
 Chcesz pomóc przy kodzie lub tłumaczeniach? Zobacz [CONTRIBUTING.md](../CONTRIBUTING.md) (po angielsku).
+
+DeepLab: [deeplab.tools](https://deeplab.tools) · [X](https://x.com/deeplabtools) · [YouTube](https://www.youtube.com/@deeplabtools) · [LinkedIn](https://www.linkedin.com/company/deeplabua) · [Reddit](https://www.reddit.com/r/AppleAppMakers/)
 
 ## Licencja
 

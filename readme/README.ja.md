@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE)
 [![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-monobank-ea4aaa?logo=githubsponsors&logoColor=white)](https://send.monobank.ua/jar/9wBZrcAJ2P)
 
 [English](../README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-Hans.md)
 
@@ -36,6 +37,8 @@ make -C app test    # テストを実行
 Langurは無料のオープンソースソフトウェアです。お役に立ったら、リポジトリにスターを付けるか、[monobankの募金ページ](https://send.monobank.ua/jar/9wBZrcAJ2P)からご支援ください。ウクライナの開発者への支援になります。ありがとうございます 💙💛
 
 コードや翻訳を手伝っていただける方は、[CONTRIBUTING.md](../CONTRIBUTING.md)（英語）をご覧ください。
+
+DeepLab: [deeplab.tools](https://deeplab.tools) · [X](https://x.com/deeplabtools) · [YouTube](https://www.youtube.com/@deeplabtools) · [LinkedIn](https://www.linkedin.com/company/deeplabua) · [Reddit](https://www.reddit.com/r/AppleAppMakers/)
 
 ## ライセンス
 

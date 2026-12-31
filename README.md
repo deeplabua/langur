@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-monobank-ea4aaa?logo=githubsponsors&logoColor=white)](https://send.monobank.ua/jar/9wBZrcAJ2P)
 
 **English** · [Українська](readme/README.uk.md) · [Русский](readme/README.ru.md) · [Deutsch](readme/README.de.md) · [Español](readme/README.es.md) · [Français](readme/README.fr.md) · [Italiano](readme/README.it.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [Polski](readme/README.pl.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Türkçe](readme/README.tr.md) · [简体中文](readme/README.zh-Hans.md)
 
@@ -36,6 +37,8 @@ To quit, you can also click the layout code in the menu bar and choose the last 
 Langur is free and open source. If it helps you, you can star the repository or chip in through the [monobank jar](https://send.monobank.ua/jar/9wBZrcAJ2P). It supports a Ukrainian developer. Thank you 💙💛
 
 Want to help with code or translations? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+DeepLab: [deeplab.tools](https://deeplab.tools) · [X](https://x.com/deeplabtools) · [YouTube](https://www.youtube.com/@deeplabtools) · [LinkedIn](https://www.linkedin.com/company/deeplabua) · [Reddit](https://www.reddit.com/r/AppleAppMakers/)
 
 ## License
 

@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE)
 [![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-monobank-ea4aaa?logo=githubsponsors&logoColor=white)](https://send.monobank.ua/jar/9wBZrcAJ2P)
 
 [English](../README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Türkçe](README.tr.md) · **简体中文**
 
@@ -36,6 +37,8 @@ make -C app test    # 运行测试
 Langur 免费且开源。如果它对你有帮助，可以给仓库点个星，或通过 [monobank 募捐罐](https://send.monobank.ua/jar/9wBZrcAJ2P) 支持。这是在支持一位乌克兰开发者。谢谢 💙💛
 
 想参与代码或翻译工作？请查看 [CONTRIBUTING.md](../CONTRIBUTING.md)（英文）。
+
+DeepLab: [deeplab.tools](https://deeplab.tools) · [X](https://x.com/deeplabtools) · [YouTube](https://www.youtube.com/@deeplabtools) · [LinkedIn](https://www.linkedin.com/company/deeplabua) · [Reddit](https://www.reddit.com/r/AppleAppMakers/)
 
 ## 许可证
 

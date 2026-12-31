@@ -4,6 +4,7 @@
 [![Version](https://img.shields.io/github/v/tag/deeplabua/langur?label=version&color=e05d44)](https://github.com/deeplabua/langur/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../LICENSE)
 [![Stars](https://img.shields.io/github/stars/deeplabua/langur?style=flat&label=Star&logo=github&color=blue)](https://github.com/deeplabua/langur/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-monobank-ea4aaa?logo=githubsponsors&logoColor=white)](https://send.monobank.ua/jar/9wBZrcAJ2P)
 
 [English](../README.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · **한국어** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Türkçe](README.tr.md) · [简体中文](README.zh-Hans.md)
 
@@ -36,6 +37,8 @@ make -C app test    # 테스트 실행
 Langur는 무료 오픈 소스입니다. 도움이 되었다면 저장소에 별을 주거나 [monobank 모금함](https://send.monobank.ua/jar/9wBZrcAJ2P)으로 후원해 주세요. 우크라이나 개발자에게 힘이 됩니다. 감사합니다 💙💛
 
 코드나 번역을 돕고 싶다면 [CONTRIBUTING.md](../CONTRIBUTING.md)(영어)를 참고하세요.
+
+DeepLab: [deeplab.tools](https://deeplab.tools) · [X](https://x.com/deeplabtools) · [YouTube](https://www.youtube.com/@deeplabtools) · [LinkedIn](https://www.linkedin.com/company/deeplabua) · [Reddit](https://www.reddit.com/r/AppleAppMakers/)
 
 ## 라이선스
 
