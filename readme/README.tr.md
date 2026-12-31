@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Geçerli klavye düzenini fare imlecinin yanında gösteren küçük bir macOS a
 **Durum: erken prototip.** Henüz hazır derleme yok.
 Bugün bitmiş bir araca ihtiyacınız varsa [Input Source Pro](https://github.com/runjuu/InputSourcePro) uygulamasına göz atın.
 
-- Küçük bir maymun imlece asılır ve renkli bir etiket tutar: `EN`, `RU`, `UK` veya başka herhangi bir giriş dili.
-- Her düzenin kendi pozu vardır. Pozları, renkleri ve boyutu seçebilir ya da yalnızca etiketi bırakabilirsiniz.
+- Gözleri olan küçük bir top imleci izler ve bir etiket taşır: `EN`, `RU`, `UK` veya başka herhangi bir giriş dili.
+- Her düzenin kendi rengi vardır. Yalnızca etiketi mi tercih edersiniz? Ayarlardan seçin.
 - Düzen değiştiği anda değişir.
-- Tıklamalar maymunun ve etiketin içinden geçer.
+- Tıklamalar karakterin ve etiketin içinden geçer.
 - Arayüz 13 dilde kullanılabilir.
 - İzin yok, ağ yok, telemetri yok. Langur tuş vuruşlarınızı okumaz.
 

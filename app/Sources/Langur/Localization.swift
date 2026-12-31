@@ -33,6 +33,9 @@ final class Localization {
         bundle = Self.bundle(for: code)
     }
 
+    /// Code of the language that is shown now.
+    var language: String { bundle.bundleURL.deletingPathExtension().lastPathComponent }
+
     func text(_ key: String) -> String { bundle.localizedString(forKey: key, value: nil, table: nil) }
 
     private static func bundle(for chosen: String) -> Bundle {

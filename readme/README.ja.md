@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@
 **状態：初期プロトタイプ。**ビルド済みのアプリはまだありません。
 今すぐ完成したツールが必要な場合は、[Input Source Pro](https://github.com/runjuu/InputSourcePro) をご覧ください。
 
-- 小さなサルがポインタにぶら下がり、色付きのラベルを持ちます：`EN`、`RU`、`UK`、その他の入力言語。
-- 配列ごとにポーズが異なります。ポーズ、色、サイズを選べるほか、ラベルだけの表示にもできます。
+- 目のついた小さなボールがポインタを追いかけ、ラベルを運びます：`EN`、`RU`、`UK`、その他の入力言語。
+- 配列ごとに色が異なります。ラベルだけの表示がよければ、設定で選べます。
 - 配列を切り替えるとすぐに変わります。
-- クリックはサルとラベルを通り抜けます。
+- クリックはキャラクターとラベルを通り抜けます。
 - インターフェイスは13言語に対応しています。
 - 権限、ネットワーク、テレメトリは一切不要です。Langurはキー入力を読み取りません。
 

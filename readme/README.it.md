@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Una piccola utility per macOS che mostra il layout di tastiera attivo accanto al
 **Stato: primo prototipo.** Non ci sono ancora versioni già compilate.
 Se ti serve uno strumento completo già oggi, prova [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Una scimmietta è appesa al puntatore e regge un’etichetta colorata: `EN`, `RU`, `UK` o qualsiasi altra lingua di input.
-- Ogni layout ha la sua posa. Puoi scegliere pose, colori e dimensione, oppure tenere solo l’etichetta.
+- Una pallina con gli occhi segue il puntatore e porta un’etichetta: `EN`, `RU`, `UK` o qualsiasi altra lingua di input.
+- Ogni layout ha il suo colore. Preferisci solo l’etichetta? Scegli nelle impostazioni.
 - Cambia appena cambia il layout.
-- I clic passano attraverso la scimmietta e l’etichetta.
+- I clic passano attraverso il personaggio e l’etichetta.
 - L’interfaccia è disponibile in 13 lingue.
 - Nessun permesso, nessuna rete, nessuna telemetria. Langur non legge ciò che digiti.
 

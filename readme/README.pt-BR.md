@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Um pequeno utilitário para macOS que mostra o layout de teclado atual ao lado d
 **Status: protótipo inicial.** Ainda não há versões compiladas.
 Se você precisa de uma ferramenta pronta hoje, veja o [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Um macaquinho fica pendurado no ponteiro e segura uma etiqueta colorida: `EN`, `RU`, `UK` ou qualquer outro idioma de entrada.
-- Cada layout tem sua própria pose. Você pode escolher poses, cores e tamanho, ou deixar só a etiqueta.
+- Uma bolinha com olhos segue o ponteiro e leva uma etiqueta: `EN`, `RU`, `UK` ou qualquer outro idioma de entrada.
+- Cada layout tem sua própria cor. Prefere só a etiqueta? Escolha nos ajustes.
 - Muda assim que o layout muda.
-- Os cliques atravessam o macaquinho e a etiqueta.
+- Os cliques atravessam o personagem e a etiqueta.
 - A interface está disponível em 13 idiomas.
 - Sem permissões, sem rede, sem telemetria. O Langur não lê o que você digita.
 

@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Una pequeña utilidad para macOS que muestra la distribución de teclado actual 
 **Estado: prototipo inicial.** Todavía no hay versiones compiladas.
 Si necesitas una herramienta terminada hoy mismo, prueba [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Un pequeño mono cuelga del puntero y sostiene una etiqueta de color: `EN`, `RU`, `UK` o cualquier otro idioma de entrada.
-- Cada distribución tiene su propia pose. Puedes elegir poses, colores y tamaño, o dejar solo la etiqueta.
+- Una pequeña bola con ojos sigue al puntero y lleva una etiqueta: `EN`, `RU`, `UK` o cualquier otro idioma de entrada.
+- Cada distribución tiene su propio color. ¿Prefieres solo la etiqueta? Elígelo en los ajustes.
 - Cambia en cuanto cambia la distribución.
-- Los clics atraviesan el mono y la etiqueta.
+- Los clics atraviesan el personaje y la etiqueta.
 - La interfaz está disponible en 13 idiomas.
 - Sin permisos, sin red, sin telemetría. Langur no lee lo que tecleas.
 

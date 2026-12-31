@@ -42,22 +42,22 @@ func badgeStaysOnPointersScreen(pointer: CGPoint) {
 }
 
 @Test func labelStaysVisibleAndClearOfPointerAtEveryEdge() {
-    let size = CGSize(width: 26, height: 16), window = CGSize(width: 124, height: 130), grip = CGPoint(x: 6, y: 46)
+    let size = CGSize(width: 26, height: 16), window = CGSize(width: 120, height: 120)
     let pointers = [0.0, 5, 800, 1690, 1727].flatMap { x in
         [0.0, 5, 40, 62, 63, 78, 79, 600, 1116].map { CGPoint(x: x, y: $0) }
     }
     for pointer in pointers {
-        let origin = BadgePlacement.characterOrigin(pointer: pointer, grip: grip)
-        // The character always keeps the same place relative to the pointer.
-        #expect(origin == CGPoint(x: pointer.x + 3, y: pointer.y - 62))
+        let center = BadgePlacement.ballCenter(pointer: pointer, scale: 1)
+        // The ball always keeps the same place relative to the pointer.
+        #expect(center == CGPoint(x: pointer.x + 22, y: pointer.y - 27))
         let label = BadgePlacement.labelOrigin(
-            CGPoint(x: origin.x + 9, y: origin.y - 17), size: size, pointer: pointer, screens: [main]
+            CGPoint(x: center.x - 4, y: center.y - 20), size: size, pointer: pointer, screens: [main]
         )
         let frame = CGRect(origin: label, size: size)
         #expect(main.contains(frame))
         #expect(!frame.intersects(CGRect(x: pointer.x, y: pointer.y - 20, width: 11, height: 20)))
         let place = BadgePlacement.windowOrigin(
-            CGPoint(x: origin.x - 40, y: origin.y - 40), size: window, pointer: pointer, screens: [main]
+            CGPoint(x: center.x - 60, y: center.y - 60), size: window, pointer: pointer, screens: [main]
         )
         #expect(main.contains(CGRect(origin: place, size: window)))
         #expect(CGRect(origin: place, size: window).contains(frame))

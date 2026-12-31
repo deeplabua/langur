@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@
 **상태: 초기 프로토타입.** 아직 미리 빌드된 앱은 없습니다.
 지금 바로 완성된 도구가 필요하다면 [Input Source Pro](https://github.com/runjuu/InputSourcePro)를 살펴보세요.
 
-- 작은 원숭이가 포인터에 매달려 색깔 있는 라벨을 들고 있습니다: `EN`, `RU`, `UK` 또는 다른 입력 언어.
-- 자판마다 포즈가 다릅니다. 포즈, 색상, 크기를 고르거나 라벨만 남길 수 있습니다.
+- 눈이 달린 작은 공이 포인터를 따라다니며 라벨을 보여 줍니다: `EN`, `RU`, `UK` 또는 다른 입력 언어.
+- 자판마다 색이 다릅니다. 라벨만 원한다면 설정에서 고르세요.
 - 자판을 바꾸면 바로 바뀝니다.
-- 클릭은 원숭이와 라벨을 그대로 통과합니다.
+- 클릭은 캐릭터와 라벨을 그대로 통과합니다.
 - 인터페이스는 13개 언어를 지원합니다.
 - 권한도, 네트워크도, 원격 측정도 없습니다. Langur는 키 입력을 읽지 않습니다.
 

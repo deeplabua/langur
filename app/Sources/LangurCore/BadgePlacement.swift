@@ -18,10 +18,10 @@ public enum BadgePlacement {
         return origin
     }
 
-    /// Character canvas: the grip point is on the tail of the arrow, the tip stays free.
-    /// The place relative to the pointer never changes: at an edge the character goes off screen and the label stays visible.
-    public static func characterOrigin(pointer: CGPoint, grip: CGPoint, pointerScale: CGFloat = 1) -> CGPoint {
-        CGPoint(x: pointer.x + 9 * pointerScale - grip.x, y: pointer.y - 16 * pointerScale - grip.y)
+    /// Center of the ball: beside the tail of the arrow at any size, always in the same place relative to the pointer.
+    /// At an edge the ball goes off screen and the label stays visible.
+    public static func ballCenter(pointer: CGPoint, scale: CGFloat, pointerScale: CGFloat = 1) -> CGPoint {
+        CGPoint(x: pointer.x + 9 * pointerScale + 13 * scale, y: pointer.y - 16 * pointerScale - 11 * scale)
     }
 
     /// Character label: at its own `origin`, or pressed against the screen edge and clear of the arrow.

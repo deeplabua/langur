@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@
 **Стан: ранній прототип.** Готових збірок поки немає.
 Якщо готова програма потрібна вже сьогодні, спробуйте [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Маленька мавпочка висить на вказівнику й тримає кольоровий підпис: `EN`, `RU`, `UK` чи будь-яку іншу мову введення.
-- Кожна розкладка має свою позу. Можна вибрати пози, кольори та розмір або залишити тільки підпис.
+- Маленька кулька з очима котиться за вказівником і носить підпис: `EN`, `RU`, `UK` чи будь-яку іншу мову введення.
+- Кожна розкладка має свій колір. Потрібен лише підпис? Виберіть у налаштуваннях.
 - Змінюється одразу разом із розкладкою.
-- Кліки проходять крізь мавпочку та підпис.
+- Кліки проходять крізь персонажа та підпис.
 - Інтерфейс доступний 13 мовами.
 - Без дозволів, без мережі, без телеметрії. Langur не читає натискання клавіш.
 

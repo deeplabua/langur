@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Ein kleines macOS-Programm, das die aktuelle Tastaturbelegung neben dem Mauszeig
 **Status: früher Prototyp.** Fertige Builds gibt es noch nicht.
 Wenn du heute schon ein fertiges Programm brauchst, sieh dir [Input Source Pro](https://github.com/runjuu/InputSourcePro) an.
 
-- Ein kleiner Affe hängt am Mauszeiger und hält ein farbiges Schild: `EN`, `RU`, `UK` oder jede andere Eingabesprache.
-- Jede Belegung hat ihre eigene Pose. Du kannst Posen, Farben und Größe wählen oder nur das Schild behalten.
+- Ein kleiner Ball mit Augen folgt dem Mauszeiger und trägt ein Schild: `EN`, `RU`, `UK` oder jede andere Eingabesprache.
+- Jede Belegung hat ihre eigene Farbe. Lieber nur das Schild? Wähle es in den Einstellungen.
 - Wechselt sofort mit der Tastaturbelegung.
-- Klicks gehen durch den Affen und das Schild hindurch.
+- Klicks gehen durch die Figur und das Schild hindurch.
 - Die Oberfläche gibt es in 13 Sprachen.
 - Keine Berechtigungen, kein Netzwerk, keine Telemetrie. Langur liest deine Tastatureingaben nicht mit.
 

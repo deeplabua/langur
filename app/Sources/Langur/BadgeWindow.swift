@@ -11,7 +11,9 @@ final class BadgeWindow: OverlayPanel, PointerOverlay {
         contentView = badgeView
     }
 
-    func show(_ badge: Badge, slot: Int?) {
+    var isMoving: Bool { false }
+
+    func show(_ badge: Badge) {
         badgeView.badge = badge
         orderFrontRegardless()
     }
@@ -26,8 +28,6 @@ final class BadgeWindow: OverlayPanel, PointerOverlay {
 
 final class BadgeView: NSView {
     static let size = CGSize(width: 26, height: 16)
-    /// The character's label is opaque: the paws would show through it.
-    var opacity: CGFloat = 0.92
 
     var badge: Badge? {
         didSet { if badge != oldValue { needsDisplay = true } }
@@ -37,7 +37,7 @@ final class BadgeView: NSView {
         guard let badge else { return }
         let color = badge.color
         let shape = NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 4, yRadius: 4)
-        NSColor(srgbRed: color.red, green: color.green, blue: color.blue, alpha: opacity).setFill()
+        NSColor(srgbRed: color.red, green: color.green, blue: color.blue, alpha: 0.92).setFill()
         shape.fill()
         NSColor.white.withAlphaComponent(0.6).setStroke()
         shape.stroke()

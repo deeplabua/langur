@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/langur-logo.png"><img src=".github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ A small macOS utility that shows your current keyboard layout next to the mouse 
 **Status: early prototype.** There are no ready-made builds yet.
 If you need a finished tool today, look at [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- A small monkey hangs on the pointer and holds a colored label: `EN`, `RU`, `UK` or any other input language.
-- Each layout has its own pose. You can choose poses, colors and size, or keep only the label.
+- A small ball with eyes follows the pointer and carries a label: `EN`, `RU`, `UK` or any other input language.
+- Each layout has its own color. Prefer just the label? Choose it in the settings.
 - Changes as soon as the layout changes.
-- Clicks pass through the monkey and the label.
+- Clicks pass through the character and the label.
 - The interface is available in 13 languages.
 - No permissions, no network, no telemetry. Langur does not read your keystrokes.
 

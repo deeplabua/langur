@@ -7,7 +7,7 @@ enum SettingsTab: String, CaseIterable {
 
     var icon: String {
         switch self {
-        case .character: "pawprint"
+        case .character: "face.smiling"
         case .languages: "keyboard"
         case .general: "gearshape"
         case .help: "questionmark.circle"
@@ -91,7 +91,7 @@ private struct SettingsView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 600, height: 580)
+        .frame(width: 600, height: 620)
     }
 }
 
@@ -102,30 +102,21 @@ private struct CharacterPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
-                    ForEach(preferences.characters, id: \.manifest.id) { file in
-                        card(file.manifest.name, id: file.manifest.id) {
-                            RigPicture(
-                                file: file, slot: preferences.current.flatMap(preferences.slot(of:)),
-                                badge: preferences.showsLabel ? badge : nil, scale: 2, isLive: preferences.movesWhenIdle
-                            )
-                            // The live preview is built once, so a change of these settings creates it again.
-                            .id("\(preferences.showsLabel) \(preferences.movesWhenIdle)")
-                        }
-                    }
-                    card(t("character.plain"), id: Preferences.plainBadge) { BadgePicture(badge: badge, scale: 2) }
+            HStack(spacing: 14) {
+                card(t("character.ball"), id: Preferences.ball) {
+                    BallPicture(badge: badge, showsLabel: preferences.showsLabel, scale: 3, isLive: preferences.movesWhenIdle, outfit: preferences.outfit)
+                        .id("\(preferences.showsLabel) \(preferences.movesWhenIdle) \(preferences.outfit ?? "")")
                 }
-                .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 6)
-                .frame(minWidth: 600)
+                card(t("character.plain"), id: Preferences.plainBadge) { BadgePicture(badge: badge, scale: 2) }
             }
+            .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 6)
             Form {
                 Section {
                     LabeledContent(t("character.size")) {
                         HStack(spacing: 10) {
-                            Image(systemName: "pawprint").imageScale(.small)
+                            Image(systemName: "circle.fill").imageScale(.small).font(.caption2)
                             Slider(value: $preferences.size, in: Preferences.sizes, step: 0.25).labelsHidden().frame(width: 200)
-                            Image(systemName: "pawprint").imageScale(.large)
+                            Image(systemName: "circle.fill").imageScale(.large)
                         }
                         .foregroundStyle(.secondary)
                     }
@@ -139,6 +130,10 @@ private struct CharacterPage: View {
                     }
                 }
                 .disabled(preferences.character == Preferences.plainBadge)
+                if !Wardrobe.shared.clothes.isEmpty {
+                    Section(t("character.outfit")) { OutfitRow(preferences: preferences) }
+                        .disabled(preferences.character == Preferences.plainBadge)
+                }
             }
             .formStyle(.grouped)
         }
@@ -153,7 +148,7 @@ private struct CharacterPage: View {
         return Button { preferences.character = id } label: {
             VStack(spacing: 8) {
                 picture()
-                    .frame(width: 190, height: 170)
+                    .frame(width: 174, height: 130)
                     .background(Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
                     .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(isChosen ? Color.accentColor : .clear, lineWidth: 3) }
                 Text(title).fontWeight(isChosen ? .semibold : .regular)
@@ -162,6 +157,35 @@ private struct CharacterPage: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+}
+
+private struct OutfitRow: View {
+    let preferences: Preferences
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 7) {
+                ForEach([nil] + Wardrobe.shared.clothes.keys.sorted().map(Optional.some), id: \.self) { id in
+                    let isChosen = preferences.outfit == id
+                    Button { preferences.outfit = id } label: {
+                        BallPicture(badge: badge, showsLabel: false, scale: 1.2, isLive: false, outfit: id)
+                            .frame(width: 52, height: 60)
+                            .background(Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(isChosen ? Color.accentColor : .clear, lineWidth: 2) }
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(id.map { t("outfit.\($0)") } ?? t("character.outfit.none"))
+                    .accessibilityAddTraits(isChosen ? .isSelected : [])
+                    .help(id.map { t("outfit.\($0)") } ?? t("character.outfit.none"))
+                }
+            }
+        }
+    }
+
+    private var badge: Badge {
+        preferences.current.map(preferences.badge(of:)) ?? Badge(languages: ["en"], fallbackName: "")
     }
 }
 
@@ -192,7 +216,8 @@ private struct LanguagesPage: View {
             Section {
                 ForEach(preferences.layouts, id: \.id) { layout in row(layout) }
             } header: {
-                Text(t("languages.note")).font(.callout).fontWeight(.regular).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                Text(t(Wardrobe.shared.flags.isEmpty ? "languages.note" : "languages.note.flag"))
+                    .font(.callout).fontWeight(.regular).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .formStyle(.grouped)
@@ -207,32 +232,12 @@ private struct LanguagesPage: View {
                 if preferences.hasOwnColor(layout) {
                     Button(t("languages.reset")) { preferences.setColor(nil, for: layout) }.buttonStyle(.link)
                 }
+                if !Wardrobe.shared.flags.isEmpty { FlagButton(preferences: preferences, layout: layout) }
                 ColorPicker(t("languages.color"), selection: color(of: layout), supportsOpacity: false)
                     .labelsHidden().help(t("languages.color"))
             }
-            if let file = preferences.file, !file.manifest.layoutPoses.isEmpty {
-                HStack(spacing: 8) {
-                    ForEach(file.manifest.layoutPoses.indices, id: \.self) { pose(file, slot: $0, layout: layout) }
-                    pose(file, slot: nil, layout: layout)
-                }
-            }
         }
         .padding(.vertical, 4)
-    }
-
-    private func pose(_ file: CharacterFile, slot: Int?, layout: InputSource) -> some View {
-        let isChosen = preferences.slot(of: layout) == slot
-        return Button { preferences.choose(slot, for: layout) } label: {
-            RigPicture(file: file, slot: slot, scale: 1.2)
-                .frame(maxWidth: .infinity).frame(height: 84)
-                .background(isChosen ? Color.accentColor.opacity(0.18) : Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
-                .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(isChosen ? Color.accentColor : .clear, lineWidth: 2) }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(slot.map { "\(t("languages.pose")) \($0 + 1)" } ?? t("languages.rest"))
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .help(slot == nil ? t("languages.rest") : "")
     }
 
     private func color(of layout: InputSource) -> Binding<Color> {
@@ -242,6 +247,73 @@ private struct LanguagesPage: View {
             guard let color = NSColor(color).usingColorSpace(.sRGB) else { return }
             preferences.setColor(.init(color.redComponent, color.greenComponent, color.blueComponent), for: layout)
         }
+    }
+}
+
+/// Shows the chosen flag and opens the list of all flags.
+private struct FlagButton: View {
+    let preferences: Preferences
+    let layout: InputSource
+    @State private var isOpen = false
+    @State private var search = ""
+
+    var body: some View {
+        let chosen = Wardrobe.shared.flag(preferences.badge(of: layout).flag)
+        Button { isOpen = true } label: {
+            HStack(spacing: 6) {
+                if let chosen { FlagPicture(flag: chosen, size: 18) }
+                Text(chosen?.name ?? t("languages.flag")).lineLimit(1)
+            }
+        }
+        .popover(isPresented: $isOpen, arrowEdge: .bottom) { list(chosen: chosen) }
+    }
+
+    private func list(chosen: Wardrobe.Flag?) -> some View {
+        VStack(spacing: 10) {
+            HStack {
+                TextField(t("languages.flag.search"), text: $search).textFieldStyle(.roundedBorder)
+                Button(t("languages.flag.none")) { choose(nil) }.disabled(chosen == nil)
+            }
+            ScrollView {
+                LazyVGrid(columns: Array(repeating: GridItem(.fixed(84)), count: 4), spacing: 10) {
+                    ForEach(found, id: \.id) { flag in
+                        Button { choose(flag.id) } label: {
+                            VStack(spacing: 4) {
+                                FlagPicture(flag: flag, size: 40)
+                                Text(flag.name).font(.caption).lineLimit(1)
+                            }
+                            .padding(6).frame(width: 84)
+                            .background(flag.id == chosen?.id ? Color.accentColor.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 8))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .help(flag.name)
+                    }
+                }
+            }
+            .frame(height: 260)
+        }
+        .padding(12).frame(width: 390)
+    }
+
+    private var found: [Wardrobe.Flag] {
+        let flags = Wardrobe.shared.flags.map { (flag: $0, name: $0.name) }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+        return flags.filter { search.isEmpty || $0.name.localizedStandardContains(search) || $0.flag.id == search.lowercased() }.map(\.flag)
+    }
+
+    private func choose(_ id: String?) {
+        preferences.setFlag(id, for: layout)
+        isOpen = false
+    }
+}
+
+private struct FlagPicture: View {
+    let flag: Wardrobe.Flag
+    let size: CGFloat
+
+    var body: some View {
+        Image(nsImage: flag.image ?? NSImage()).resizable().frame(width: size, height: size).clipShape(Circle())
+            .overlay { Circle().strokeBorder(Color.primary.opacity(0.15)) }
     }
 }
 
@@ -264,7 +336,7 @@ private struct GeneralPage: View {
 
 private struct HelpPage: View {
     private static let topics = [
-        ("start", "cursorarrow.motionlines"), ("rest", "moon.zzz"), ("poses", "paintpalette"), ("privacy", "hand.raised"),
+        ("start", "cursorarrow.motionlines"), ("rest", "moon.zzz"), ("colors", "paintpalette"), ("privacy", "hand.raised"),
     ]
 
     var body: some View {
@@ -295,10 +367,8 @@ private struct AboutPage: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            if let file = preferences.characters.first {
-                RigPicture(file: file, slot: 0, badge: Badge(languages: ["en"], fallbackName: ""), scale: 2, isLive: true)
-                    .frame(width: 220, height: 180)
-            }
+            BallPicture(badge: Badge(languages: ["en"], fallbackName: ""), showsLabel: true, scale: 4, isLive: true)
+                .frame(width: 220, height: 180)
             Text(verbatim: "Langur").font(.largeTitle.bold())
             Text(String(format: t("about.version"), Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"))
                 .foregroundStyle(.secondary)

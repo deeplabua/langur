@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@
 **Состояние: ранний прототип.** Готовых сборок пока нет.
 Если готовая программа нужна уже сегодня, посмотрите [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Маленькая обезьянка висит на указателе и держит цветную подпись: `EN`, `RU`, `UK` или любой другой язык ввода.
-- У каждой раскладки своя поза. Можно выбрать позы, цвета и размер или оставить только подпись.
+- Маленький шарик с глазами катится за указателем и носит подпись: `EN`, `RU`, `UK` или любой другой язык ввода.
+- У каждой раскладки свой цвет. Нужна только подпись? Выберите в настройках.
 - Меняется сразу вместе с раскладкой.
-- Клики проходят сквозь обезьянку и подпись.
+- Клики проходят сквозь персонажа и подпись.
 - Интерфейс доступен на 13 языках.
 - Без разрешений, без сети, без телеметрии. Langur не читает нажатия клавиш.
 

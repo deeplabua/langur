@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Un petit utilitaire macOS qui affiche la disposition de clavier active à côté
 **État : premier prototype.** Il n’y a pas encore de version compilée.
 Si vous avez besoin d’un outil abouti dès aujourd’hui, essayez [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Un petit singe est suspendu au pointeur et tient une étiquette colorée : `EN`, `RU`, `UK` ou toute autre langue de saisie.
-- Chaque disposition a sa propre pose. Vous pouvez choisir les poses, les couleurs et la taille, ou ne garder que l’étiquette.
+- Une petite boule avec des yeux suit le pointeur et porte une étiquette : `EN`, `RU`, `UK` ou toute autre langue de saisie.
+- Chaque disposition a sa propre couleur. Vous préférez l’étiquette seule ? Choisissez dans les réglages.
 - Change en même temps que la disposition.
-- Les clics traversent le singe et l’étiquette.
+- Les clics traversent le personnage et l’étiquette.
 - L’interface est disponible en 13 langues.
 - Aucune autorisation, aucun réseau, aucune télémétrie. Langur ne lit pas vos frappes.
 

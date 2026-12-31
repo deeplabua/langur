@@ -34,7 +34,6 @@ app/build/Langur.app/Contents/MacOS/Langur --benchmark        # move the charact
 
 - `app/Sources/LangurCore`: logic without AppKit, covered by tests.
 - `app/Sources/Langur`: windows, menu, settings, pointer and layout tracking.
-- `app/Resources/Characters`: built-in characters.
 - `app/Resources/Localization`: interface translations.
 - `readme/`: README translations.
 

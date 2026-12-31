@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@ Małe narzędzie dla macOS, które pokazuje bieżący układ klawiatury obok wsk
 **Stan: wczesny prototyp.** Nie ma jeszcze gotowych kompilacji.
 Jeśli potrzebujesz gotowego narzędzia już dziś, zobacz [Input Source Pro](https://github.com/runjuu/InputSourcePro).
 
-- Mała małpka wisi na wskaźniku i trzyma kolorową etykietę: `EN`, `RU`, `UK` lub dowolny inny język wprowadzania.
-- Każdy układ ma własną pozę. Możesz wybrać pozy, kolory i rozmiar albo zostawić samą etykietę.
+- Mała kulka z oczami toczy się za wskaźnikiem i nosi etykietę: `EN`, `RU`, `UK` lub dowolny inny język wprowadzania.
+- Każdy układ ma własny kolor. Wolisz samą etykietę? Wybierz w ustawieniach.
 - Zmienia się od razu razem z układem.
-- Kliknięcia przechodzą przez małpkę i etykietę.
+- Kliknięcia przechodzą przez postać i etykietę.
 - Interfejs jest dostępny w 13 językach.
 - Bez uprawnień, bez sieci, bez telemetrii. Langur nie odczytuje naciśnięć klawiszy.
 

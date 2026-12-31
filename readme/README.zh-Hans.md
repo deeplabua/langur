@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../.github/langur-logo.png"><img src="../.github/langur-logo.svg" width="128" height="128" alt="Langur"></picture></p>
+
 # Langur
 
 [![CI](https://img.shields.io/github/actions/workflow/status/deeplabua/langur/ci.yml?branch=main&label=CI&logo=github)](https://github.com/deeplabua/langur/actions/workflows/ci.yml)
@@ -13,10 +15,10 @@
 **状态：早期原型。**目前还没有现成的安装包。
 如果你今天就需要成熟的工具，可以看看 [Input Source Pro](https://github.com/runjuu/InputSourcePro)。
 
-- 一只小猴子挂在指针上，举着彩色标签：`EN`、`RU`、`UK` 或任何其他输入语言。
-- 每种布局都有自己的姿势。你可以选择姿势、颜色和大小，也可以只保留标签。
+- 一个长着眼睛的小球跟着指针滚动，带着标签：`EN`、`RU`、`UK` 或任何其他输入语言。
+- 每种布局都有自己的颜色。只要标签？可在设置中选择。
 - 布局一切换，显示立即改变。
-- 点击会穿过猴子和标签。
+- 点击会穿过角色和标签。
 - 界面支持 13 种语言。
 - 无需权限，不联网，无遥测。Langur 不会读取你的按键。
 

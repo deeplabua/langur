@@ -7,17 +7,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let preferences = Preferences()
     private lazy var settings = SettingsWindow(preferences: preferences)
     private var overlay: PointerOverlay?
+    private var glyph: StatusGlyph?
     private var source: InputSource?
     private var sources: InputSourceMonitor?
     private var pointer: PointerTracker?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        IdleController.log = { [weak self] in self?.log($0) }
-        IdleController.ignoresTyping = CommandLine.arguments.contains("--benchmark")
-        if let speed = argument("--idle-speed").flatMap(Double.init) { IdleController.speed = speed }
+        IdleClock.log = { [weak self] in self?.log($0) }
+        IdleClock.ignoresTyping = CommandLine.arguments.contains("--benchmark")
+        if let speed = argument("--idle-speed").flatMap(Double.init) { IdleClock.speed = speed }
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        glyph = StatusGlyph(button: statusItem.button)
         NSApp.mainMenu = Self.windowMenu()
         preferences.onOverlay = { [weak self] in self?.rebuildOverlay() }
         preferences.onLayouts = { [weak self] in self?.refresh() }
@@ -78,11 +80,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func rebuildOverlay() {
         overlay?.close()
-        overlay = preferences.file.map {
-            CharacterWindow(
-                file: $0, scale: preferences.size, showsLabel: preferences.showsLabel, movesWhenIdle: preferences.movesWhenIdle
-            )
-        } ?? BadgeWindow()
+        let size = preferences.size, showsLabel = preferences.showsLabel, movesWhenIdle = preferences.movesWhenIdle
+        if preferences.character == Preferences.ball {
+            let window = BallWindow(scale: size, showsLabel: showsLabel, movesWhenIdle: movesWhenIdle, outfit: argument("--outfit") ?? preferences.outfit)
+            window.onPlay = { [weak self] in self?.glyph?.play($0, random: $1) }
+            overlay = window
+        } else {
+            overlay = BadgeWindow()
+        }
         overlay?.follow(NSEvent.mouseLocation)
         refresh()
     }
@@ -94,11 +99,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func update(_ source: InputSource) {
         self.source = source
         preferences.refreshLayouts(current: source)
-        let slot = argument("--slot").flatMap(Int.init) ?? preferences.slot(of: source)
-        let badge = preferences.badge(of: source)
-        overlay?.show(badge, slot: slot)
+        var badge = preferences.badge(of: source)
+        if let flag = argument("--flag") { badge.flag = flag }
+        overlay?.show(badge)
+        if let title = statusItem.button?.title, !title.isEmpty, title != badge.label { glyph?.languageChanged() }
         statusItem.button?.title = badge.label
-        log("layout \(badge.label) \(source.name) pose \(slot.map(String.init) ?? "rest")")
+        log("layout \(badge.label) \(source.name)")
     }
 
     @objc private func screensChanged() { overlay?.follow(NSEvent.mouseLocation) }
@@ -115,11 +121,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return arguments.firstIndex(of: name).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil }
     }
 
-    /// `--language ru` shows a language without touching the system layout; `ru,uk` changes it after 5 s; `--slot 1` shows the second pose.
+    /// `--language ru` shows a language without touching the system layout; `ru,uk` changes it after 5 s.
     /// `--benchmark` moves only the character, not the mouse: continuously, 120 times per second.
-    /// `--benchmark-stop N` stops it after N seconds and reports whether any animations are left.
+    /// `--benchmark-stop N` stops it after N seconds and reports whether anything still moves.
     /// `--idle-speed 20` shortens the pauses between movements at rest.
     /// `--path "700,10 700,300"` with `--benchmark`: moves the character through the points and stays 5 seconds at each.
+    /// `--character badge` shows another character without saving the choice.
+    /// `--flag ua` and `--outfit cap` dress the ball without saving the choice.
     /// `--settings languages` opens a settings section.
     private func startDebugModes() {
         if let tab = argument("--settings").flatMap(SettingsTab.init) { settings.show(tab) }
@@ -144,7 +152,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { timer.invalidate() }
         for delay in [0.2, 1, 2.5] {
             DispatchQueue.main.asyncAfter(deadline: .now() + seconds + delay) { [weak self] in
-                self?.log("animations \(delay)s after stop: \((self?.overlay as? CharacterWindow)?.rig.activeAnimations ?? 0)")
+                self?.log("\(delay)s after stop: \(self?.overlay?.isMoving == true ? "still moving" : "at rest")")
             }
         }
     }
